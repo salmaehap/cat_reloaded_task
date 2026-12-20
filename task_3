@@ -1,0 +1,42 @@
+#include <iostream>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+class student
+{
+private:
+	string name;
+	int rollnum;
+	int marks[5];
+public:
+	student(string Name, int Rollname, int Marks[5])
+	{
+		name = Name;
+		rollnum = Rollname;
+		for (int i = 0; i < 5; i++)
+			marks[i] = Marks[i];
+	}
+	float getAverage()
+	{
+		float ave = (marks[0] + marks[1] + marks[2] + marks[3] + marks[4]) / 5.0f;
+		return ave;
+	}
+	void display()
+	{
+		cout << name << " " << rollnum << " ";
+		for (int i = 0; i < 5; i++)
+			cout << marks[i] << " ";
+		cout << endl;
+	}
+};
+
+int main()
+{
+	int m1[5] = {1, 2, 3, 4, 5};
+	int m2[5] = {1, 2, 3, 4, 5};
+	student s1("salma", 1122, m1);
+	student s2("ahmad", 1222, m2);
+	s1.display();
+	s2.display();
+}
